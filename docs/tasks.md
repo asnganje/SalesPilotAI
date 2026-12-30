@@ -6,7 +6,7 @@ Detailed tasks are added when a phase is about to start.
 
 - [x] Create the repository and folder structure
 - [x] Write the design documents
-- [ ] Review and approve the design
+- [x] Review and approve the design
 
 ## Phase 1: foundation
 

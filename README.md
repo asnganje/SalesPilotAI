@@ -4,7 +4,7 @@ An AI receptionist and booking system, by phone or browser, for an automotive ga
 
 **The goal:** a garage never loses a booking because nobody answered the phone.
 
-> **Status: Phase 0, design under review.** This repository contains design documents and an empty folder structure. There is no application code yet, so there is nothing to install or run.
+> **Status: Phase 1, foundation in progress.** The design is approved. The application code so far is a minimal FastAPI backend with a liveness check at `/health/live`.
 
 ## What the MVP will do
 
@@ -62,8 +62,8 @@ Garage staff --> Dashboard ------------+                    |
 
 | Phase | Delivers | Status |
 |---|---|---|
-| 0 | Design and repository | In review |
-| 1 | Docker, CI and migrations, then the garage record, data separation, login and roles | Not started |
+| 0 | Design and repository | Approved |
+| 1 | Docker, CI and migrations, then the garage record, data separation, login and roles | In progress |
 | 2 | Garage configuration, customers, vehicles | Not started |
 | 3 | Scheduling and calendar | Not started |
 | 4 | Leads, staff notifications and customer booking updates | Not started |

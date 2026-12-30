@@ -1,12 +1,12 @@
 # Status
 
-**Updated:** 2026-12-29
-**Current phase:** 0, design under review
+**Updated:** 2026-12-30
+**Current phase:** 1, foundation
 
 | Phase | Status |
 |---|---|
-| 0 Design and repository | In review |
-| 1 Foundation | Not started |
+| 0 Design and repository | Approved |
+| 1 Foundation | In progress |
 | 2 Garage configuration and customers | Not started |
 | 3 Scheduling | Not started |
 | 4 Leads, staff notifications and customer updates | Not started |
@@ -24,8 +24,7 @@
 
 ## Next
 
-1. Approve the design.
-2. Start Phase 1 ([tasks](tasks.md)).
+1. Continue Phase 1 ([tasks](tasks.md)).
 
 ## Blockers and risks
 
