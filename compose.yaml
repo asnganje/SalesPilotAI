@@ -1,0 +1,40 @@
+# Values written as ${NAME} come from a .env file next to this file.
+# Compose stops with an error if a required value is missing.
+
+name: salespilot
+
+services:
+  backend:
+    build:
+      context: ./backend
+    environment:
+      # The password is part of a URL, so use only letters and digits in it.
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:?set it in .env}:${POSTGRES_PASSWORD:?set it in .env}@postgres:5432/${POSTGRES_DB:?set it in .env}
+    ports:
+      # Reachable from this machine only.
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:18-trixie
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set it in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?set it in .env}
+    # No "ports" section: only containers on the Compose network can connect.
+    volumes:
+      # PostgreSQL 18 images keep data in a version folder below this path.
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      # Checks over TCP, because the temporary server used during first-time
+      # setup listens only on a Unix socket and must not count as healthy.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  postgres_data:
